@@ -26,9 +26,11 @@ export const checkSubscription = async () => {
     return false;
   }
 
+  const endTime = orgSubscription.stripeCurrentPeriodEnd?.getTime();
   const isValid =
     orgSubscription.stripePriceId &&
-    orgSubscription.stripeCurrentPeriodEnd?.getTime()! + DAY_IN_MS > Date.now();
+    endTime &&
+    endTime + DAY_IN_MS > Date.now();
 
   return !!isValid; // !! turns it into a boolean
 };

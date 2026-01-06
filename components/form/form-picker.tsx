@@ -11,6 +11,22 @@ import { defaultImages } from "@/constants/images";
 import Link from "next/link";
 import FormErrors from "./form-errors";
 
+interface UnsplashImage {
+  id: string;
+  urls: {
+    small: string;
+    regular: string;
+    thumb: string;
+    full: string;
+  };
+  links: {
+    html: string;
+  };
+  user: {
+    name: string;
+  };
+}
+
 interface FormPickerProps {
   id: string;
   errors?: Record<string, string[] | undefined>;
@@ -19,9 +35,9 @@ interface FormPickerProps {
 export const FormPicker = ({ id, errors }: FormPickerProps) => {
   const { pending } = useFormStatus();
 
-  const [images, setImages] = useState<Array<Record<string, any>>>([]);
+  const [images, setImages] = useState<UnsplashImage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedImageId, setSelectedImageId] = useState(null);
+  const [selectedImageId, setSelectedImageId] = useState<string | null>(null);
 
   //fetch images from API
   useEffect(() => {
@@ -33,7 +49,7 @@ export const FormPicker = ({ id, errors }: FormPickerProps) => {
         });
 
         if (result && result.response) {
-          const tempImages = result.response as Array<Record<string, any>>;
+          const tempImages = result.response as UnsplashImage[];
           setImages(tempImages);
         } else {
           setImages(defaultImages);

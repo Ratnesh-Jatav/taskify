@@ -7,7 +7,7 @@ import { BoardNavbar } from "./_components/board-navbar";
 export const generateMetadata = async ({
   params,
 }: {
-  params: { boardId: string };
+  params: Promise<{ boardId: string }>;
 }) => {
   const resolvedParams = await params;
   const { boardId } = resolvedParams;
@@ -37,9 +37,9 @@ export default async function BoardIdLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: {
+  params: Promise<{
     boardId: string;
-  };
+  }>;
 }) {
   const resolvedParams = await params;
   const { boardId } = resolvedParams;
